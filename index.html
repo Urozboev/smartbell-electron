@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SmartBell - Automatic School Bell Scheduling Platform">
+    <meta name="keywords" content="school, bell, schedule, automation, education">
+    <meta name="author" content="SmartBell Team">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    
+    <!-- Remove deprecated meta tags -->
+    <!-- <meta name="apple-mobile-web-app-capable" content="yes"> -->
+    <!-- <meta name="mobile-web-app-capable" content="yes"> -->
+    
+    <!-- PWA Manifest (agar kerak bo'lsa) -->
+    <!-- <link rel="manifest" href="/manifest.json"> -->
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#3b82f6">
+    
+    <!-- Windows Tile Color -->
+    <meta name="msapplication-TileColor" content="#3b82f6">
+    
+    <title>SmartBell - School Bell Scheduling Platform</title>
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+      /* Loading Screen Styles */
+      #loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease-out;
+      }
+      
+      .loading-logo {
+        width: 120px;
+        height: 120px;
+        background: white;
+        border-radius: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 30px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        animation: pulse 2s infinite;
+      }
+      
+      .loading-logo i {
+        font-size: 60px;
+        color: #4f46e5;
+      }
+      
+      .loading-text {
+        color: white;
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        font-family: 'Inter', sans-serif;
+      }
+      
+      .loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 1s ease-in-out infinite;
+      }
+      
+      .loading-subtext {
+        color: rgba(255,255,255,0.8);
+        font-size: 14px;
+        margin-top: 20px;
+        font-family: 'Inter', sans-serif;
+        text-align: center;
+        max-width: 300px;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+      }
+      
+      /* Hide loading screen when app is loaded */
+      #loading-screen.loaded {
+        opacity: 0;
+        pointer-events: none;
+      }
+      
+      /* Global styles */
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+          'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      * {
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+      <div class="loading-logo">
+        <i class="fas fa-bell"></i>
+      </div>
+      <div class="loading-text">SmartBell</div>
+      <div class="loading-spinner"></div>
+      <div class="loading-subtext">
+        Loading School Bell Scheduler...
+      </div>
+    </div>
+    
+    <!-- React Root -->
+    <div id="root"></div>
+    
+    <!-- Scripts -->
+    <script>
+      // Environment variable for React
+      window.process = {
+        env: {
+          NODE_ENV: 'development'  // Vite will replace this in production
+        }
+      };
+      
+      // Loading screen hide
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const loadingScreen = document.getElementById('loading-screen');
+          if (loadingScreen) {
+            loadingScreen.classList.add('loaded');
+            // Remove from DOM after animation
+            setTimeout(() => {
+              loadingScreen.style.display = 'none';
+            }, 500);
+          }
+        }, 1000);
+      });
+      
+      // Global error handler
+      window.addEventListener('error', function(e) {
+        console.error('Global error:', e.error);
+      });
+    </script>
+    
+    <!-- React App Script - IMPORTANT: Correct path -->
+    <script type="module" src="/src/renderer/main.jsx"></script>
+  </body>
+</html>
